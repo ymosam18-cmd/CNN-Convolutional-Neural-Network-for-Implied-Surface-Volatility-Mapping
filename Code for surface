@@ -1,0 +1,38 @@
+import pandas as pd
+import numpy as np
+import yfinance as yf
+import matplotlib.pyplot as plt
+
+ticker = "AAPL"
+stock = yf.Ticker(ticker)
+
+expiries = stock.options
+expiry = expiries[0]
+
+chain = stock.option_chain(expiry)
+calls = chain.calls
+puts = chain.puts
+
+calls["type"] = "call"
+puts["type"] = "put"
+
+df = pd.concat([calls, puts], ignore_index=True)
+df["expiry"] = expiry
+
+spot = stock.info["currentPrice"]
+df["moneyness"] = df["strike"] / spot
+
+df = df[["expiry", "moneyness", "impliedVolatility"]]
+
+surface = df.pivot_table(
+    index="expiry",
+    columns="moneyness",
+    values="impliedVolatility",
+    aggfunc="mean"
+)
+
+surface = surface.interpolate(axis=1)
+surface = surface.interpolate(axis=0)
+surface = surface.ffill(axis=1).bfill(axis=1)
+
+print(surface)
