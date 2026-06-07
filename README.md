@@ -1,0 +1,2 @@
+# CNN-Convolutional-Neural-Network-for-Implied-Surface-Volatility-Mapping
+In this Project,I tried to have the understanding of the Implied volatility,here discussed about the options , volatility smile ,skew and surface and using the python libraries, make the volatility surface and compared the surface between strike based and moneyness based but found the moneyness based way good,using the multiple expires,option chain
