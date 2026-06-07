@@ -5,6 +5,6 @@ Instead of processing individual numbers, the options market data is converted i
 X-Axis: Option Strike Prices
 Y-Axis: Option Expiries (Time to Maturity)
 Pixel Value (Intensity): Implied Volatility (IV) value. This turns financial numerical data directly into a "topographic image" or volatility surface.
-First I made the volatility surface with the strike prices but not found this way much useful and then switche dnad tried the moneyness based method and calculation, where moneyness stands for strike/spot prices.
+First I made the volatility surface with the strike prices but not found this way much useful and then switched and moneynesstried the moneyness based method and calculation, where moneyness stands for strike/spot prices.
 Then studied the Implied volatility changes with the strike and expiry, dealt with IV problem and its uses in the call and put options .
 Here in the Use of IV and making it use in the call and put options , there breakeven point played an important role . Breakeven is the point we get by Strike price - premium.
